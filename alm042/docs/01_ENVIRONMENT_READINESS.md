@@ -3,7 +3,7 @@
 ## Purpose
 Verify that the Windows development environment is ready for the EBRMS project. **Phase 0 is an audit only.** Do not create the Spring Boot application, write application source code, install software, or modify system configuration.
 
-**Workspace rule:** the Git repository root is `D:\projects\alm042\ISE2026`, but the student project workspace is `D:\projects\alm042\ISE2026\alm042`. All project files and Phase 0 working records belong inside `alm042`, not in the repository root. Do not touch files belonging to other students.
+**Workspace rule:** the Git repository root is `D:\projects\alm042\ISE2026`, but the student project workspace is `D:\projects\alm042\ISE2026\alm042`. All project files belong inside `alm042`, not in the repository root. Do not touch files belonging to other students.
 
 ## Known environment information supplied by the student
 Treat these as reported facts to verify where possible, not as permission to change anything.
@@ -66,22 +66,10 @@ For every check, use exactly one:
 
 Do not mark an item PASS based only on the student's previously supplied description if it was not verified in this audit.
 
-## Phase 0 working records (optional)
+## Phase 0 evidence
 
-These are optional internal working records, **not university deliverables**. The original assignment does not require them. If they are produced, create or update them inside the student project workspace:
-
-- `alm042\ENVIRONMENT_AUDIT_REPORT.md`
-- `alm042\ENVIRONMENT_SETUP_REPORT.md`
+Record each check as PASS / FAIL / NOT TESTED / MANUAL CHECK REQUIRED in the Phase 0 checklist in `02_PHASES_AND_TASKS.md`. Do not create separate environment report files; they are not required and are not university deliverables.
 
 Do not place project files in the repository root. Do not overwrite unrelated files. Do not create application code.
 
-The report must include:
-- Date/time of audit.
-- Repository path and current branch.
-- Commands/checks performed and concise evidence.
-- PASS / FAIL / NOT TESTED / MANUAL CHECK REQUIRED for every check.
-- Issues and their impact.
-- Any student action required.
-- Clear statement that no software, service, database, or system configuration was changed.
-
-At the end, prepare a Git commit proposal as described in `04_GITHUB_WORKFLOW.md`. Do not execute Git commit or push yourself.
+At the end, prepare a local commit proposal as described in `04_GITHUB_WORKFLOW.md`. Do not execute Git commit or push yourself.

@@ -19,7 +19,7 @@ All files that belong to this project — documentation, backend and frontend so
 
 When running Git commands, stage explicit paths under `alm042/` (for example `git add alm042/README.md`). Never use `git add .`, and never stage the repository root or another student's folder.
 
-The environment audit and setup reports are optional internal working records, not university deliverables. The original assignment does not require them.
+No separate environment report is required; verification results are recorded in the Phase 0 checklist.
 
 ## Product roles
 1. **Customer:** register, sign in, find available bicycles, start and end rentals, view rental and payment history, manage profile.

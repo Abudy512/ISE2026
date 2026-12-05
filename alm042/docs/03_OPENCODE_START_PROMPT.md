@@ -1,5 +1,7 @@
 # OpenCode Start Prompt — Phase 0 Only
 
+> **Historical document.** This was the initial Phase 0 prompt. Current project status is tracked in `README.md` and `02_PHASES_AND_TASKS.md`.
+
 Copy the complete prompt below into OpenCode after opening the student's project workspace: `D:\projects\alm042\ISE2026\alm042`.
 
 **Workspace rule:** the Git repository root is `D:\projects\alm042\ISE2026`, but all project files belong inside `alm042`. Never create project files in the repository root and never touch another student's folder.
@@ -31,17 +33,17 @@ The student has already created a GitHub Fork and intends to work on branch `alm
 3. Verify the current branch and Git remotes. Do not change branches or remotes.
 4. Verify development tools and MySQL status without changing the machine.
 5. Do not scaffold Spring Boot, create application source code, install packages, or modify databases.
-6. Optionally create `alm042\ENVIRONMENT_AUDIT_REPORT.md` and `alm042\ENVIRONMENT_SETUP_REPORT.md` as internal Phase 0 working records. They are not university deliverables. Do not overwrite unrelated files and do not create project files in the repository root.
+6. Do not create separate environment report files; they are not required and are not university deliverables. Do not overwrite unrelated files and do not create project files in the repository root.
 7. Update Phase 0 checklist items only when evidence supports completion.
 8. Keep secrets private. Never display or copy database passwords, tokens, or credentials into reports.
 9. If a check requires a system change, admin permission, credential disclosure, or uncertain action, do not perform it. Mark it `MANUAL CHECK REQUIRED` and explain.
 10. If the Git repository/branch/remotes do not match the expected setup, report the mismatch and stop. Do not repair it yourself.
 
-## GitHub commit requirement
-At the end of Phase 0, prepare a **ready-to-copy Git commit proposal** for the student:
+## Local commit requirement
+At the end of Phase 0, prepare a **ready-to-copy local Git commit proposal** for the student:
 - Summarize which files should be included in the commit.
 - Give one suitable commit message.
-- Give exact `git add`, `git commit`, and `git push origin alm042` commands.
+- Give exact `git add` and `git commit` commands. Do **not** include a push command during development; push is postponed until final submission with explicit authorization.
 - Before proposing `git add`, inspect `git status` and ensure no secret or unrelated file would be included. Add only explicit paths under `alm042/`, never `git add .` and never another student's files.
 - If any target file is ignored, untracked unexpectedly, or contains sensitive information, explain and do not suggest adding it.
 - The student will copy and execute the commands manually after reviewing them.
@@ -58,7 +60,7 @@ At the end, clearly report:
 6. Confirmation that you did not commit or push anything and made no system/software/database changes.
 
 Then ask exactly:
-**"Phase 0 is complete. Do you approve starting Phase 1 (Spring Boot project foundation and scaffold)?"**
+**"Phase 0 environment checks are complete (subject to pending manual confirmations). Do you approve starting Phase 1 (Spring Boot project foundation and scaffold)?"**
 
 Stop and wait. Do not begin Phase 1 unless the student explicitly approves it.
 

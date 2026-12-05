@@ -1,4 +1,4 @@
-# GitHub Workflow — Student Fork and Phase Commits
+# GitHub Workflow — Local Development and Final Submission
 
 ## Repository configuration
 - Student Fork / `origin`: `https://github.com/Abudy512/ISE2026.git`
@@ -11,10 +11,18 @@ The student has configured the Fork's default branch as `alm042` and intends to 
 **Workspace rule:** the Git repository root is `D:\projects\alm042\ISE2026`, but the student project workspace is `D:\projects\alm042\ISE2026\alm042`. All project files must live under `alm042/`. Stage explicit paths under `alm042/`; never use `git add .`, never stage the repository root, and never stage another student's folder.
 
 ## Remote meanings
-- `origin` is the student's Fork. Push the student's work to `origin/alm042`.
+- `origin` is the student's Fork. It is the eventual push target, used only once at final submission after explicit authorization.
 - `upstream` is the teacher's original repository. It is for checking/fetching teacher updates only.
 - Never push to `upstream`.
 - Never assume that changing a Fork's default branch deleted other branches from GitHub.
+
+## Push policy
+
+- Development happens locally. Local commits are allowed.
+- Do **not** push during development.
+- Push only after the entire project is complete, tested, reviewed, and the student explicitly authorizes final submission.
+- The only permitted push target is `origin alm042`. Never push to `upstream`.
+- Never force-push or rewrite history.
 
 ## Read-only verification commands
 ```powershell
@@ -40,16 +48,15 @@ Include:
 3. A check that no password, token, private key, credentials file, local configuration, build output, or unrelated file is included.
 4. Exact commands, using explicit paths rather than `git add .`.
 5. A conventional commit message.
-6. Push command targeting only the student's branch: `git push origin alm042`.
+6. No push command. Phase handoffs are local commits only.
 
 Example format (adapt paths and message to the actual files changed; do not blindly reuse this example):
 
 ```powershell
 git status --short --branch -- alm042
-git add alm042/ENVIRONMENT_AUDIT_REPORT.md alm042/ENVIRONMENT_SETUP_REPORT.md
+git add alm042/README.md
 git diff --cached -- alm042
-git commit -m "docs: complete phase 0 environment audit"
-git push origin alm042
+git commit -m "docs: update project documentation"
 ```
 
 Only include files that actually changed and are safe to commit. If a file is already tracked and modified, `git add <path>` is still appropriate. If there are no changes to commit, say so and do not invent a commit.
@@ -81,6 +88,19 @@ Do not tell the student a commit or push succeeded unless they ran it and suppli
   - `feat: integrate role-based frontend`
   - `test: add rental workflow test coverage`
 - Adapt the message to actual work; never claim features were completed if they were not.
+- Phase handoffs use local commits only. Do not include a push command.
+
+## Final submission push (only after explicit authorization)
+
+Do not push during development. When the student explicitly authorizes final submission, review the local commits and push them to the student's fork:
+
+```powershell
+git status --short --branch -- alm042
+git log --oneline origin/alm042..alm042
+git push origin alm042
+```
+
+Never push to `upstream`, never force-push, and never rewrite history.
 
 ## Upstream updates
 Do not merge teacher updates automatically. If the student asks to synchronize with the teacher:
