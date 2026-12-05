@@ -15,10 +15,10 @@ public interface PricingConfigRepository extends JpaRepository<PricingConfig, Lo
     Page<PricingConfig> findAllByOrderByEffectiveFromDesc(Pageable pageable);
 
     @Lock(LockModeType.PESSIMISTIC_READ)
-    @Query("select p from PricingConfig p where p.active = true")
+    @Query("select p from PricingConfig p where p.activeMarker = 1")
     Optional<PricingConfig> findActiveForShare();
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select p from PricingConfig p where p.active = true")
+    @Query("select p from PricingConfig p where p.activeMarker = 1")
     Optional<PricingConfig> findActiveForUpdate();
 }

@@ -65,6 +65,15 @@ The frontend is served by Spring Boot from `src/main/resources/static`:
 
 The pages use HTML5, CSS3, and vanilla JavaScript with JWT authentication against the REST API. QR unlocking and payment are simulated in the UI and backend.
 
+## Testing
+
+```powershell
+$env:DB_PASSWORD = "<your MySQL password>"
+mvn test
+```
+
+The suite contains unit/slice tests and MySQL integration tests. Integration tests use dedicated `phase5_*` tables through a test-only naming strategy, so they do not modify the main application data. They are guarded by `DB_PASSWORD` and run when it is supplied. See `docs/07_TEST_REPORT.md` for the Phase 5 results.
+
 ## Documentation
 
 Detailed project rules and workflows are in `docs/`:
@@ -76,6 +85,7 @@ Detailed project rules and workflows are in `docs/`:
 - `04_GITHUB_WORKFLOW.md` — Git and commit handoff rules
 - `05_REQUIREMENTS_AND_DESIGN.md` — requirements, roles, use cases, database design, API contracts
 - `06_UML_DIAGRAMS.md` — use case, ER, activity, and sequence diagrams (draft for student review)
+- `07_TEST_REPORT.md` — Phase 5 automated and manual test report
 
 ## Secrets
 
@@ -97,7 +107,9 @@ Phase 3 (database and backend core) is implemented and verified: MySQL schema in
 
 Phase 4 (frontend and integration) is complete: green-and-white role-specific dashboards with a left sidebar, REST API integration, simulated QR unlock, simulated payment, and the full customer/admin/maintenance workflows. Automated API, static-page, JavaScript-syntax, and HTML/JS consistency checks passed. The user confirmed manual browser testing of the main workflows.
 
+Phase 5 (integration, testing, and hardening) is complete. All 25 automated tests pass against MySQL 8.4.9, including concurrent rental prevention, concurrent pricing activation, pricing snapshots, authorization, maintenance workflow, transaction rollback, and error handling. Concurrent pricing activation exposed an InnoDB deadlock on the non-unique `active` index; the implementation now locks the unique `active_marker` index and the regression test passes. The user confirmed manual browser testing. Phase 6 (report, UML, and presentation) has not started.
+
 ### Verification status
 
-- **Automated by the development assistant:** backend test suite, JavaScript syntax checks, HTML/JS consistency checks, packaged static pages, API endpoints, authentication/authorization checks.
+- **Automated by the development assistant:** 25 backend tests (17 unit/slice and 8 MySQL integration), JavaScript syntax checks, HTML/JS consistency checks, packaged static pages, API endpoints, concurrent rental/pricing tests, authentication/authorization, maintenance, rollback, and error handling.
 - **Manual by the user:** browser testing of the main application workflows, confirmed by the user. No additional browser-test details are recorded.

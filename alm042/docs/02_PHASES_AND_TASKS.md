@@ -75,13 +75,15 @@ Do not bundle tasks from later phases into the current phase.
 **Verification distinction:** Automated checks were executed by the development assistant. Browser testing of the main workflows was performed manually by the user, who confirmed it; no additional browser-test details are recorded here.
 
 ## Phase 5 — Testing and hardening
-Only after explicit approval.
-- [ ] Test normal, invalid, boundary, and authorization scenarios.
-- [ ] Test simultaneous rental attempts for one bicycle.
-- [ ] Test fee calculation and return to a different station.
-- [ ] Fix verified defects and rerun regression tests.
-- [ ] Review secret handling, validation, and error messages.
-- [ ] Update test report and prepare commit proposal; wait for approval.
+**Status: complete (awaiting approval for Phase 6).**
+- [x] Test normal, invalid, boundary, and authorization scenarios.
+- [x] Test simultaneous rental attempts for one bicycle.
+- [x] Test fee calculation and return to a different station.
+- [x] Fix verified defects and rerun regression tests.
+- [x] Review secret handling, validation, and error messages.
+- [x] Update test report and prepare commit proposal; wait for approval.
+
+**Verification distinction:** 25 automated tests were executed by the development assistant and passed. The user confirmed manual browser testing; no additional browser-test details are recorded. See `07_TEST_REPORT.md`.
 
 ## Phase 6 — Report, UML, and presentation
 Only after explicit approval.

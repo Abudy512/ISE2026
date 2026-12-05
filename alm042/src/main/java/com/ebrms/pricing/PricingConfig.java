@@ -43,6 +43,13 @@ public class PricingConfig {
     @Column(nullable = false)
     private Boolean active;
 
+    /**
+     * MySQL generated column used for the single-active unique constraint.
+     * It is read-only from the application's point of view.
+     */
+    @Column(name = "active_marker", insertable = false, updatable = false)
+    private Integer activeMarker;
+
     @Column(name = "effective_from", nullable = false, updatable = false)
     private LocalDateTime effectiveFrom;
 
@@ -121,6 +128,10 @@ public class PricingConfig {
 
     public void setActive(Boolean active) {
         this.active = active;
+    }
+
+    public Integer getActiveMarker() {
+        return activeMarker;
     }
 
     public LocalDateTime getEffectiveFrom() {

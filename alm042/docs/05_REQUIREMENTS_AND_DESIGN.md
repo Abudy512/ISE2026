@@ -277,6 +277,7 @@ Reject invalid values with HTTP 400 and field-level errors.
 ### 6.6 Concurrency
 
 - Pricing activation runs in a transaction and locks the active pricing row with `PESSIMISTIC_WRITE`.
+- The lock is taken through the unique `active_marker` index (`active_marker = 1`), not through the non-unique `active` index. Phase 5 testing showed that locking the non-unique index can deadlock under concurrent activation.
 - Rental start runs in a transaction, reads the active pricing row with `PESSIMISTIC_READ` (shared lock), and snapshots the values before creating the rental.
 - Lock order is: pricing configuration first, then bicycle. This prevents a rental from reading a configuration that is being replaced and prevents deadlocks between the two operations.
 - A database unique constraint on the active marker (or an equivalent service-level lock) ensures at most one active configuration.
@@ -722,7 +723,7 @@ If the bicycle row is locked or the status is no longer `AVAILABLE`, the request
 
 **Pricing activation** uses a single database transaction:
 
-1. `SELECT ... FOR UPDATE` on the current active pricing row (JPA `PESSIMISTIC_WRITE`).
+1. `SELECT ... FOR UPDATE` on the current active pricing row (JPA `PESSIMISTIC_WRITE`) using the unique `active_marker = 1` index.
 2. Set the old row to `active = false` and `effective_to = now`.
 3. Insert the new row with `active = true` and `effective_from = now`.
 4. Commit.
@@ -761,7 +762,7 @@ The locking strategy above is a design intention, not an automatic guarantee. It
 - `RentalService.returnBicycle(...)` — one read-write transaction: rental/bicycle/station locks, fee calculation from the rental snapshot, rental update, bicycle update, payment insert, commit.
 - Controllers must not be transactional; they call one service method and map the response.
 
-**Verification required before claiming correctness:** two concurrent rental starts for the same bicycle, a rental start racing a pricing activation, a return after a pricing change, and a concurrent pricing activation. These tests belong to Phase 3/Phase 5 and are not implemented yet.
+**Phase 5 verification:** two concurrent rental starts for the same bicycle, concurrent pricing activation, a return after a pricing change, and authorization/error scenarios were executed against MySQL 8.4.9 and passed. The concurrent-pricing test exposed a deadlock when locking the non-unique `active` index; the implementation now locks the unique `active_marker` index and the regression test passes.
 
 ---
 
