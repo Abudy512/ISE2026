@@ -12,35 +12,34 @@ For every phase:
 4. Test the work and collect evidence. Never claim success without verification.
 5. Update the relevant documentation and this checklist.
 6. Produce a phase completion report: what changed, files created/modified, tests run, results, known issues, and remaining work.
-7. Prepare a Git commit proposal using the rules in `04_GITHUB_WORKFLOW.md`. Include a ready-to-copy commit message and exact commands for the student.
+7. Prepare a local Git commit proposal using the rules in `04_GITHUB_WORKFLOW.md`. Include a ready-to-copy commit message and exact local commit commands. Do not include a push command during development.
 8. **Do not run `git add`, `git commit`, or `git push` on the student's behalf.** The student will review and execute the commands manually.
 9. Stop and ask for explicit approval before starting the next phase.
 
 Do not bundle tasks from later phases into the current phase.
 
 ## Phase 0 — Environment readiness audit
-**Authorized initially. Audit only.**
-- [ ] Confirm project workspace `ISE2026\alm042`, Git repository root `ISE2026`, and current branch `alm042`.
-- [ ] Verify Git remotes and branch.
-- [ ] Verify Java 21, javac, Maven, Git, and MySQL client versions.
-- [ ] Check MySQL84 service and port 3306 read-only.
-- [ ] Verify database connectivity only if safe credentials are already configured; never expose secrets.
-- [ ] Identify IDE settings that need manual confirmation.
-- [ ] Optionally create `alm042\ENVIRONMENT_AUDIT_REPORT.md` (internal record, not a university deliverable).
-- [ ] Optionally create `alm042\ENVIRONMENT_SETUP_REPORT.md` (internal record, not a university deliverable).
-- [ ] Prepare a commit proposal for the student.
-- [ ] Stop and request approval for Phase 1.
+**Status: complete.**
+- [x] Confirm project workspace `ISE2026\alm042`, Git repository root `ISE2026`, and current branch `alm042`.
+- [x] Verify Git remotes and branch (`origin` verified; `upstream` not configured).
+- [x] Verify Java 21, javac, Maven, Git, and MySQL client versions.
+- [x] Check MySQL84 service and port 3306 read-only.
+- [x] Verify database connectivity with `ebike_app` using safe credentials; never expose secrets.
+- [x] Identify IDE settings that need manual confirmation.
+- [x] Confirm IntelliJ Project SDK `temurin-21`, language level Java 21, Maven home 3.9.16, and Temurin 21 Maven importer.
+- [x] Prepare a local commit proposal for the student.
+- [x] Stop and request approval for Phase 1.
 
 ## Phase 1 — Spring Boot project foundation
-Only after explicit approval.
-- [ ] Confirm project structure and exact Spring Boot version compatibility.
-- [ ] Scaffold the Java 21 / Spring Boot application inside `D:\projects\alm042\ISE2026\alm042` (not in the repository root).
-- [ ] Configure Maven dependencies appropriate to the agreed stack.
-- [ ] Configure local database settings without committing secrets.
-- [ ] Add health endpoint and basic application configuration.
-- [ ] Run Maven build and start the application locally.
-- [ ] Verify health endpoint and startup logs.
-- [ ] Update docs and prepare commit proposal; wait for student approval before Phase 2.
+**Status: complete (awaiting approval for Phase 2).**
+- [x] Confirm project structure and exact Spring Boot version compatibility (Spring Boot 3.5.16 on Java 21).
+- [x] Scaffold the Java 21 / Spring Boot application inside `D:\projects\alm042\ISE2026\alm042` (not in the repository root).
+- [x] Configure Maven dependencies appropriate to the agreed stack.
+- [x] Configure local database settings without committing secrets.
+- [x] Add health endpoint and basic application configuration.
+- [x] Run Maven build and start the application locally.
+- [x] Verify health endpoint and startup logs.
+- [x] Update docs and prepare commit proposal; wait for student approval before Phase 2.
 
 ## Phase 2 — Requirements and system design
 Only after explicit approval.
@@ -101,7 +100,7 @@ Only after explicit approval.
 - [ ] Verify clean build and final tests.
 - [ ] Review README and setup instructions.
 - [ ] Check `.gitignore` and confirm no credentials or local-only files are tracked.
-- [ ] Verify all intended changes are pushed to the student's Fork branch `alm042`.
+- [ ] Confirm the final state is ready to push; push only after explicit final-submission authorization.
 - [ ] Confirm the teacher's repository has not been pushed to directly.
 - [ ] Prepare final submission checklist and commit proposal.
 - [ ] Stop and report final status.
@@ -111,6 +110,8 @@ Only after explicit approval.
 - Do not introduce React, Vue, Angular, MongoDB, Redis, or Python.
 - Do not add Node.js project dependencies.
 - Do not commit passwords, tokens, private keys, local credential files, or machine-specific secrets.
+- Do not push to GitHub during development. Push only after the entire project is complete, reviewed, and the student explicitly authorizes final submission.
+- Local commits are allowed; never use `git add .`.
 - Do not force-push, rewrite history, delete branches, or merge upstream changes without explicit approval.
 - Do not switch away from `alm042` without explicit approval.
 - Do not start a new phase until the student explicitly approves it.

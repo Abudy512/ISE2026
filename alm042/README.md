@@ -21,6 +21,32 @@ EBRMS is a web application for renting electric bicycles. Customers can register
 - Database: MySQL 8.4 LTS, `ebike_rental`, `jdbc:mysql://127.0.0.1:3306/ebike_rental`
 - API: REST with JSON
 
+## Running locally
+
+From PowerShell in `D:\projects\alm042\ISE2026\alm042`:
+
+```powershell
+$env:DB_USERNAME = "ebike_app"
+$env:DB_PASSWORD = "<your local MySQL password>"
+mvn spring-boot:run
+```
+
+Build and test:
+
+```powershell
+mvn test
+mvn package
+java -jar target\ebrms-0.0.1-SNAPSHOT.jar
+```
+
+Endpoints:
+
+- Health: `http://localhost:8080/api/health`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+
+Never commit the database password. Supply it through `DB_PASSWORD` or an untracked local configuration file.
+
 ## Documentation
 
 Detailed project rules and workflows are in `docs/`:
@@ -35,6 +61,12 @@ Detailed project rules and workflows are in `docs/`:
 
 Database credentials are stored outside the repository at `C:\Users\pc\.ebike\mysql-credentials.txt`. Use environment variables or an untracked local configuration file. Never commit passwords, tokens, or credentials.
 
+## Git policy
+
+Development is local. Local commits are allowed, but do not push to GitHub until the entire project is complete, reviewed, and final submission is explicitly authorized. Never push to `upstream` and never force-push.
+
 ## Status
 
-Phase 0 (environment audit) is complete. Application development has not started.
+Phase 0 (environment readiness) is complete.
+
+Phase 1 (Spring Boot project foundation) is complete and verified: the application builds, starts on port 8080, connects to MySQL, and serves `GET /api/health` with status `UP`. Swagger UI is available at `/swagger-ui.html`. Phase 2 (requirements and system design) has not started.
