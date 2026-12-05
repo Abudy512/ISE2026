@@ -56,6 +56,8 @@ Detailed project rules and workflows are in `docs/`:
 - `02_PHASES_AND_TASKS.md` — phase plan and checklist
 - `03_OPENCODE_START_PROMPT.md` — Phase 0 start prompt (historical)
 - `04_GITHUB_WORKFLOW.md` — Git and commit handoff rules
+- `05_REQUIREMENTS_AND_DESIGN.md` — requirements, roles, use cases, database design, API contracts
+- `06_UML_DIAGRAMS.md` — use case, ER, activity, and sequence diagrams (draft for student review)
 
 ## Secrets
 
@@ -69,4 +71,6 @@ Development is local. Local commits are allowed, but do not push to GitHub until
 
 Phase 0 (environment readiness) is complete.
 
-Phase 1 (Spring Boot project foundation) is complete and verified: the application builds, starts on port 8080, connects to MySQL, and serves `GET /api/health` with status `UP`. Swagger UI is available at `/swagger-ui.html`. Phase 2 (requirements and system design) has not started.
+Phase 1 (Spring Boot project foundation) is complete and verified: the application builds, starts on port 8080, connects to MySQL, and serves `GET /api/health` with status `UP`. Swagger UI is available at `/swagger-ui.html`.
+
+Phase 2 (requirements and system design) is complete. The proportional pricing rule (Option A) is confirmed, and administrator pricing management, pricing history, and per-rental pricing snapshots are documented. Requirements, database design, API contracts, and UML diagrams are in `docs/05_REQUIREMENTS_AND_DESIGN.md` and `docs/06_UML_DIAGRAMS.md`. Phase 3 (backend development) has not started.

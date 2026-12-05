@@ -44,7 +44,9 @@ Customers self-register. Public administrator registration must not exist. Admin
 - A rental may start only for an available bicycle.
 - The backend must prevent two customers from renting the same bicycle concurrently.
 - A return records the return station, calculates the rental fee, and creates a payment record.
-- Proposed price: 2 RMB per 30 minutes, proportional (for example, 90 minutes = 6 RMB). The implementation must define and document the exact rounding and minimum-charge rule before coding billing logic.
+- Confirmed default price: 2 RMB per 30 minutes, proportional, HALF_UP to two decimals, with a 2 RMB minimum charge (for example, 90 minutes = 6 RMB).
+- Rental pricing is administrator-configurable. Each rental captures the pricing configuration active when it started, so later pricing changes do not alter its fee.
+- Pricing history is preserved; previous configurations are never overwritten or deleted.
 - QR unlocking and payment are simulated in the prototype.
 
 ## Explicitly out of scope unless the student later approves
@@ -72,6 +74,7 @@ Customers self-register. Public administrator registration must not exist. Admin
 - Stations
 - Rentals
 - Payments
+- Pricing
 - Maintenance
 - Optional Reports / Settings
 - Logout

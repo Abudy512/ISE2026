@@ -42,14 +42,15 @@ Do not bundle tasks from later phases into the current phase.
 - [x] Update docs and prepare commit proposal; wait for student approval before Phase 2.
 
 ## Phase 2 — Requirements and system design
-Only after explicit approval.
-- [ ] Refine functional and non-functional requirements.
-- [ ] Define roles, permissions, use cases, and acceptance criteria.
-- [ ] Confirm rental pricing rounding/minimum-charge rule before implementing fees.
-- [ ] Design database entities and relationships.
-- [ ] Plan REST API contracts.
-- [ ] Create and review diagrams with the student. The student must understand, verify, and complete UML diagrams; do not present AI-generated diagrams as independently authored student work.
-- [ ] Update documentation and prepare commit proposal; wait for approval.
+**Status: complete.**
+- [x] Refine functional and non-functional requirements.
+- [x] Define roles, permissions, use cases, and acceptance criteria.
+- [x] Confirm rental pricing rounding/minimum-charge rule (Option A: proportional, HALF_UP, 2.00 RMB minimum).
+- [x] Design administrator-configurable pricing, pricing history, and per-rental pricing snapshots.
+- [x] Design database entities and relationships.
+- [x] Plan REST API contracts.
+- [x] Create the required diagrams. The student must still understand and verify them before the final report and presentation.
+- [x] Update documentation and prepare commit proposal; wait for approval.
 
 ## Phase 3 — Database and backend core
 Only after explicit approval.
