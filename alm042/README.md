@@ -28,8 +28,14 @@ From PowerShell in `D:\projects\alm042\ISE2026\alm042`:
 ```powershell
 $env:DB_USERNAME = "ebike_app"
 $env:DB_PASSWORD = "<your local MySQL password>"
+$env:ADMIN_USERNAME = "admin"
+$env:ADMIN_PASSWORD = "<your chosen administrator password>"
+$env:ADMIN_EMAIL = "admin@example.com"
+$env:JWT_SECRET = "<a random value of at least 32 characters>"
 mvn spring-boot:run
 ```
+
+On the first run, the application initializes the schema from `src/main/resources/schema.sql`, creates the administrator from the `ADMIN_*` variables, and seeds the default pricing configuration. The administrator is not created again if that username already exists. If `JWT_SECRET` is omitted, an ephemeral development key is used and tokens become invalid after restart.
 
 Build and test:
 
@@ -44,8 +50,9 @@ Endpoints:
 - Health: `http://localhost:8080/api/health`
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Authentication: `POST /api/auth/register`, `POST /api/auth/login`
 
-Never commit the database password. Supply it through `DB_PASSWORD` or an untracked local configuration file.
+Never commit database passwords, administrator passwords, or JWT secrets. Supply them through environment variables or an untracked local configuration file.
 
 ## Documentation
 
@@ -73,4 +80,6 @@ Phase 0 (environment readiness) is complete.
 
 Phase 1 (Spring Boot project foundation) is complete and verified: the application builds, starts on port 8080, connects to MySQL, and serves `GET /api/health` with status `UP`. Swagger UI is available at `/swagger-ui.html`.
 
-Phase 2 (requirements and system design) is complete. The proportional pricing rule (Option A) is confirmed, and administrator pricing management, pricing history, and per-rental pricing snapshots are documented. Requirements, database design, API contracts, and UML diagrams are in `docs/05_REQUIREMENTS_AND_DESIGN.md` and `docs/06_UML_DIAGRAMS.md`. Phase 3 (backend development) has not started.
+Phase 2 (requirements and system design) is complete. The proportional pricing rule (Option A) is confirmed, and administrator pricing management, pricing history, and per-rental pricing snapshots are documented. Requirements, database design, API contracts, and UML diagrams are in `docs/05_REQUIREMENTS_AND_DESIGN.md` and `docs/06_UML_DIAGRAMS.md`.
+
+Phase 3 (database and backend core) is implemented and verified: MySQL schema initialization, JWT authentication, role-based authorization, user/station/bicycle/rental/payment/maintenance/pricing/dashboard APIs, Bean Validation, consistent JSON errors, and OpenAPI documentation. The automated suite passes, and a real MySQL end-to-end run verified administrator bootstrap, customer rental and return with payment, maintenance workflow, pricing, and authorization. Phase 4 (frontend) has not started.

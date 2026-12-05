@@ -53,15 +53,15 @@ Do not bundle tasks from later phases into the current phase.
 - [x] Update documentation and prepare commit proposal; wait for approval.
 
 ## Phase 3 — Database and backend core
-Only after explicit approval.
-- [ ] Implement database schema and migrations.
-- [ ] Implement authentication and role-based authorization.
-- [ ] Implement users, bicycles, stations, rentals, payments, and maintenance modules.
-- [ ] Enforce bicycle availability and concurrent-rental safety.
-- [ ] Implement return station capture and fee calculation.
-- [ ] Add validation, consistent error responses, and API documentation.
-- [ ] Add automated tests and run them.
-- [ ] Update docs and prepare commit proposal; wait for approval.
+**Status: complete (awaiting approval for Phase 4).**
+- [x] Implement database schema and migrations (`schema.sql` initializes the MySQL schema on startup).
+- [x] Implement authentication and role-based authorization (JWT, BCrypt, role rules).
+- [x] Implement users, bicycles, stations, rentals, payments, maintenance, pricing, and dashboard modules.
+- [x] Enforce bicycle availability and concurrent-rental safety (pessimistic pricing/bicycle locking implemented; simultaneous stress test remains scheduled for Phase 5).
+- [x] Implement return station capture and snapshot-based fee calculation.
+- [x] Add validation, consistent error responses, and API documentation.
+- [x] Add automated tests and run them (17 tests passing, plus a real MySQL end-to-end run).
+- [x] Update docs and prepare commit proposal; wait for approval.
 
 ## Phase 4 — Frontend and integration
 Only after explicit approval.
