@@ -4,7 +4,9 @@ import com.ebrms.catalog.CatalogDtos.StationRequest;
 import com.ebrms.catalog.CatalogDtos.StationResponse;
 import com.ebrms.catalog.CatalogDtos.StationStatusRequest;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +24,11 @@ public class AdminStationController {
 
     public AdminStationController(StationService stationService) {
         this.stationService = stationService;
+    }
+
+    @GetMapping
+    public List<StationResponse> list() {
+        return stationService.adminList();
     }
 
     @PostMapping

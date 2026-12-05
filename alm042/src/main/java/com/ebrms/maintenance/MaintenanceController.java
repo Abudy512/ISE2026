@@ -1,5 +1,7 @@
 package com.ebrms.maintenance;
 
+import com.ebrms.bicycle.BicycleService;
+import com.ebrms.catalog.CatalogDtos.BicycleResponse;
 import com.ebrms.maintenance.MaintenanceDtos.ReportRequest;
 import com.ebrms.maintenance.MaintenanceDtos.StatusRequest;
 import com.ebrms.maintenance.MaintenanceDtos.TaskResponse;
@@ -21,9 +23,16 @@ import org.springframework.web.bind.annotation.RestController;
 public class MaintenanceController {
 
     private final MaintenanceService maintenanceService;
+    private final BicycleService bicycleService;
 
-    public MaintenanceController(MaintenanceService maintenanceService) {
+    public MaintenanceController(MaintenanceService maintenanceService, BicycleService bicycleService) {
         this.maintenanceService = maintenanceService;
+        this.bicycleService = bicycleService;
+    }
+
+    @GetMapping("/bicycles")
+    public List<BicycleResponse> bicycles() {
+        return bicycleService.adminList(null, null);
     }
 
     @PostMapping("/reports")

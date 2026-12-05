@@ -45,6 +45,15 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/customer.html",
+                                "/admin.html",
+                                "/staff.html",
+                                "/css/**",
+                                "/js/**",
+                                "/favicon.ico",
+                                "/error",
                                 "/api/health",
                                 "/api/auth/register",
                                 "/api/auth/login",

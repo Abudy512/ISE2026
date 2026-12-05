@@ -820,6 +820,7 @@ The locking strategy above is a design intention, not an automatic guarantee. It
 | GET | `/api/stations/{id}` | Authenticated | Station details |
 | GET | `/api/bicycles/available?stationId=` | Authenticated | Available bicycles, optional station filter |
 | GET | `/api/bicycles/{id}` | Authenticated | Bicycle details |
+| GET | `/api/admin/stations` | ADMIN | List all stations (including inactive) |
 | POST | `/api/admin/stations` | ADMIN | Create station |
 | PUT | `/api/admin/stations/{id}` | ADMIN | Update station |
 | PATCH | `/api/admin/stations/{id}/status` | ADMIN | Activate/deactivate station |
@@ -886,6 +887,7 @@ The locking strategy above is a design intention, not an automatic guarantee. It
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
+| GET | `/api/maintenance/bicycles` | MAINTENANCE_STAFF or ADMIN | List bicycles for problem reporting |
 | POST | `/api/maintenance/reports` | MAINTENANCE_STAFF or ADMIN | Report a bicycle problem |
 | GET | `/api/maintenance/tasks/me` | MAINTENANCE_STAFF | Assigned open/in-progress tasks |
 | PUT | `/api/maintenance/tasks/{id}/status` | Assigned staff or ADMIN | Update task status |

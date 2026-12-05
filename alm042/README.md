@@ -54,6 +54,17 @@ Endpoints:
 
 Never commit database passwords, administrator passwords, or JWT secrets. Supply them through environment variables or an untracked local configuration file.
 
+## Frontend pages
+
+The frontend is served by Spring Boot from `src/main/resources/static`:
+
+- `/` or `/index.html` — shared login and customer registration.
+- `/customer.html` — customer dashboard, bicycle search, simulated QR unlock, rentals, returns, payments, and profile.
+- `/admin.html` — administrator dashboard for users, bicycles, stations, rentals, payments, pricing, and maintenance.
+- `/staff.html` — maintenance dashboard for assigned tasks, problem reports, history, and profile.
+
+The pages use HTML5, CSS3, and vanilla JavaScript with JWT authentication against the REST API. QR unlocking and payment are simulated in the UI and backend.
+
 ## Documentation
 
 Detailed project rules and workflows are in `docs/`:
@@ -82,4 +93,11 @@ Phase 1 (Spring Boot project foundation) is complete and verified: the applicati
 
 Phase 2 (requirements and system design) is complete. The proportional pricing rule (Option A) is confirmed, and administrator pricing management, pricing history, and per-rental pricing snapshots are documented. Requirements, database design, API contracts, and UML diagrams are in `docs/05_REQUIREMENTS_AND_DESIGN.md` and `docs/06_UML_DIAGRAMS.md`.
 
-Phase 3 (database and backend core) is implemented and verified: MySQL schema initialization, JWT authentication, role-based authorization, user/station/bicycle/rental/payment/maintenance/pricing/dashboard APIs, Bean Validation, consistent JSON errors, and OpenAPI documentation. The automated suite passes, and a real MySQL end-to-end run verified administrator bootstrap, customer rental and return with payment, maintenance workflow, pricing, and authorization. Phase 4 (frontend) has not started.
+Phase 3 (database and backend core) is implemented and verified: MySQL schema initialization, JWT authentication, role-based authorization, user/station/bicycle/rental/payment/maintenance/pricing/dashboard APIs, Bean Validation, consistent JSON errors, and OpenAPI documentation. The automated suite passes, and a real MySQL end-to-end run verified administrator bootstrap, customer rental and return with payment, maintenance workflow, pricing, and authorization.
+
+Phase 4 (frontend and integration) is complete: green-and-white role-specific dashboards with a left sidebar, REST API integration, simulated QR unlock, simulated payment, and the full customer/admin/maintenance workflows. Automated API, static-page, JavaScript-syntax, and HTML/JS consistency checks passed. The user confirmed manual browser testing of the main workflows.
+
+### Verification status
+
+- **Automated by the development assistant:** backend test suite, JavaScript syntax checks, HTML/JS consistency checks, packaged static pages, API endpoints, authentication/authorization checks.
+- **Manual by the user:** browser testing of the main application workflows, confirmed by the user. No additional browser-test details are recorded.

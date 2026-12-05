@@ -64,13 +64,15 @@ Do not bundle tasks from later phases into the current phase.
 - [x] Update docs and prepare commit proposal; wait for approval.
 
 ## Phase 4 — Frontend and integration
-Only after explicit approval.
-- [ ] Implement green-and-white dashboard UI with left sidebar.
-- [ ] Implement role-specific pages and navigation.
-- [ ] Connect frontend to REST APIs.
-- [ ] Implement simulated QR unlock and payment flows.
-- [ ] Verify login, role redirects, rental, return, and payment flows end-to-end.
-- [ ] Update docs and prepare commit proposal; wait for approval.
+**Status: complete.**
+- [x] Implement green-and-white dashboard UI with left sidebar.
+- [x] Implement role-specific pages and navigation.
+- [x] Connect frontend to REST APIs.
+- [x] Implement simulated QR unlock and payment flows.
+- [x] Verify login, role redirects, rental, return, and payment flows end-to-end. Automated API, static-page, JavaScript-syntax, and HTML/JS consistency checks passed; the user confirmed manual browser testing of the main workflows.
+- [x] Update docs and prepare commit proposal; wait for approval.
+
+**Verification distinction:** Automated checks were executed by the development assistant. Browser testing of the main workflows was performed manually by the user, who confirmed it; no additional browser-test details are recorded here.
 
 ## Phase 5 — Testing and hardening
 Only after explicit approval.
