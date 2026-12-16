@@ -31,7 +31,38 @@ mysql-credentials.txt
 *.log
 logs/
 
-# OS files
+# OS files and metadata
 .DS_Store
 Thumbs.db
+ehthumbs.db
 desktop.ini
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Temporary Office lock/owner files
+~$*
+
+# Temporary, swap, and backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# LaTeX auxiliary/build outputs (final PDF deliverables are kept)
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
